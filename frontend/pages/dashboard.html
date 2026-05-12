@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Clinica Citas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="dashboard" class="text-slate-800">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto p-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-cyan-700 font-bold">Panel Paciente</p>
+          <h1 class="brand-title text-2xl text-blue-700">Clinica Citas</h1>
+        </div>
+        <nav class="flex items-center gap-2">
+          <span class="text-sm text-slate-600">Hola, <strong id="userName"></strong></span>
+          <a href="./perfil.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Perfil</a>
+          <a href="./mis-citas.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Mis citas</a>
+          <button id="btnLogout" class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-6">
+      <section class="mb-6">
+        <h2 class="text-3xl font-black text-slate-800">Medicos disponibles</h2>
+        <p class="text-slate-600">Selecciona un medico para iniciar tu reservacion.</p>
+      </section>
+
+      <div id="dashboardAlert" class="mb-4"></div>
+      <section id="medicosContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

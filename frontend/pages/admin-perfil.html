@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil Admin | Clinica Citas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="admin-perfil" class="text-slate-800">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto p-4 flex items-center justify-between">
+        <div>
+          <h1 class="brand-title text-2xl text-red-700">Perfil del Administrador</h1>
+          <p class="text-sm text-slate-500">Monitorea el sistema completo.</p>
+        </div>
+        <nav class="flex items-center gap-2">
+          <span class="text-sm text-slate-600">Hola, <strong id="userName"></strong></span>
+          <a href="./admin-dashboard.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Dashboard</a>
+          <button id="btnLogout" class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+      <div id="adminPerfilAlert"></div>
+
+      <section id="adminPerfilSummary"></section>
+
+      <section class="grid lg:grid-cols-2 gap-6">
+        <article class="glass-card rounded-2xl p-4 md:p-6 overflow-auto">
+          <h2 class="text-lg font-black mb-3">Citas por médico</h2>
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="border-b text-left">
+                <th class="p-3">#</th>
+                <th class="p-3">Médico</th>
+                <th class="p-3">Especialidad</th>
+                <th class="p-3">Total</th>
+                <th class="p-3">Confirmadas</th>
+                <th class="p-3">Pendientes</th>
+                <th class="p-3">Completadas</th>
+                <th class="p-3">Canceladas</th>
+              </tr>
+            </thead>
+            <tbody id="adminPerfilDoctorStatsBody"></tbody>
+          </table>
+        </article>
+
+        <article class="glass-card rounded-2xl p-4 md:p-6 overflow-auto">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <h2 class="text-lg font-black">Citas por periodo</h2>
+            <select id="adminPerfilPeriodSelect" class="px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="dia">Día</option>
+              <option value="semana">Semana</option>
+              <option value="mes">Mes</option>
+            </select>
+          </div>
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="border-b text-left">
+                <th class="p-3">Periodo</th>
+                <th class="p-3">Total citas</th>
+              </tr>
+            </thead>
+            <tbody id="adminPerfilPeriodStatsBody"></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="grid md:grid-cols-2 gap-6">
+        <article class="glass-card rounded-2xl p-4 md:p-6 overflow-auto">
+          <h2 class="text-lg font-black mb-3">Monitoreo general</h2>
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="border-b text-left">
+                <th class="p-3">Métrica</th>
+                <th class="p-3">Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b"><td class="p-3">Citas hoy</td><td class="p-3" id="adminCitasHoy">Ver resumen arriba</td></tr>
+              <tr class="border-b"><td class="p-3">Citas semana</td><td class="p-3" id="adminCitasSemana">Ver resumen arriba</td></tr>
+              <tr class="border-b"><td class="p-3">Citas mes</td><td class="p-3" id="adminCitasMes">Ver resumen arriba</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="glass-card rounded-2xl p-4 md:p-6">
+          <h2 class="text-lg font-black mb-3">Acceso rápido</h2>
+          <div class="flex flex-wrap gap-3">
+            <a href="./admin-dashboard.html" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Dashboard completo</a>
+            <a href="./dashboard.html" class="px-4 py-2 rounded-lg bg-slate-100 font-semibold">Vista paciente</a>
+          </div>
+          <p class="text-sm text-slate-500 mt-4">Desde este perfil puedes monitorear médicos, usuarios, citas por periodo y actividad general.</p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

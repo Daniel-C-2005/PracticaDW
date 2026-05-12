@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrador | Clinica Citas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="admin-dashboard" class="text-slate-800">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto p-4 flex items-center justify-between">
+        <div>
+          <h1 class="brand-title text-2xl text-red-700">🔐 Panel Administrador</h1>
+          <p class="text-sm text-slate-500">Control total del sistema.</p>
+        </div>
+        <nav class="flex items-center gap-2">
+          <span class="text-sm text-slate-600">Hola, <strong id="userName"></strong></span>
+          <a href="./admin-perfil.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Perfil</a>
+          <button id="btnLogout" class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-6">
+      <div id="adminAlert" class="mb-4"></div>
+
+      <!-- Estadisticas -->
+      <section class="grid md:grid-cols-4 gap-4 mb-6">
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <p class="text-sm text-slate-500">Total citas</p>
+          <p class="text-3xl font-black text-blue-600" id="statCitas">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <p class="text-sm text-slate-500">Citas confirmadas</p>
+          <p class="text-3xl font-black text-green-600" id="statConfirmadas">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <p class="text-sm text-slate-500">Usuarios activos</p>
+          <p class="text-3xl font-black text-cyan-600" id="statUsuarios">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 text-center">
+          <p class="text-sm text-slate-500">Médicos activos</p>
+          <p class="text-3xl font-black text-purple-600" id="statMedicos">0</p>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 mb-6 border-b">
+        <button class="tab-btn px-4 py-2 border-b-2 border-blue-600 font-semibold text-blue-600" data-tab="citas">
+          Todas las citas
+        </button>
+        <button class="tab-btn px-4 py-2 border-b-2 border-transparent font-semibold text-slate-500 hover:text-slate-700" data-tab="usuarios">
+          Usuarios
+        </button>
+        <button class="tab-btn px-4 py-2 border-b-2 border-transparent font-semibold text-slate-500 hover:text-slate-700" data-tab="medicos">
+          Médicos
+        </button>
+      </div>
+
+      <!-- Tab: Citas -->
+      <section id="tab-citas" class="glass-card rounded-2xl p-4 md:p-6 overflow-auto">
+        <h2 class="text-lg font-black mb-3">Registro de todas las citas</h2>
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b text-left">
+              <th class="p-3">#</th>
+              <th class="p-3">Fecha</th>
+              <th class="p-3">Hora</th>
+              <th class="p-3">Paciente</th>
+              <th class="p-3">Médico</th>
+              <th class="p-3">Especialidad</th>
+              <th class="p-3">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="citasBody"></tbody>
+        </table>
+      </section>
+
+      <!-- Tab: Usuarios -->
+      <section id="tab-usuarios" class="glass-card rounded-2xl p-4 md:p-6 overflow-auto hidden">
+        <h2 class="text-lg font-black mb-3">Todos los usuarios</h2>
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b text-left">
+              <th class="p-3">#</th>
+              <th class="p-3">Nombre</th>
+              <th class="p-3">Correo</th>
+              <th class="p-3">Rol</th>
+              <th class="p-3">Teléfono</th>
+              <th class="p-3">Fecha registro</th>
+            </tr>
+          </thead>
+          <tbody id="usuariosBody"></tbody>
+        </table>
+      </section>
+
+      <!-- Tab: Médicos -->
+      <section id="tab-medicos" class="glass-card rounded-2xl p-4 md:p-6 overflow-auto hidden">
+        <h2 class="text-lg font-black mb-3">Todos los médicos</h2>
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b text-left">
+              <th class="p-3">#</th>
+              <th class="p-3">Nombre</th>
+              <th class="p-3">Especialidad</th>
+              <th class="p-3">Teléfono</th>
+              <th class="p-3">Correo</th>
+              <th class="p-3">Estado</th>
+              <th class="p-3">Citas totales</th>
+            </tr>
+          </thead>
+          <tbody id="medicosBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

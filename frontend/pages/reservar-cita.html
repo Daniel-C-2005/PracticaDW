@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservar Cita | Clinica Citas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="reservar" class="text-slate-800">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto p-4 flex items-center justify-between">
+        <div>
+          <h1 class="brand-title text-2xl text-blue-700">Nueva Cita</h1>
+          <p class="text-sm text-slate-500">Selecciona medico, fecha y hora disponible.</p>
+        </div>
+        <nav class="flex items-center gap-2">
+          <span class="text-sm text-slate-600">Hola, <strong id="userName"></strong></span>
+          <a href="./perfil.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Perfil</a>
+          <a href="./dashboard.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Dashboard</a>
+          <a href="./mis-citas.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Mis citas</a>
+          <button id="btnLogout" class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-6 grid lg:grid-cols-3 gap-6">
+      <section class="lg:col-span-2 glass-card rounded-2xl p-4 md:p-6">
+        <h2 class="text-xl font-black">Calendario interactivo (30 dias)</h2>
+        <p class="text-sm text-slate-500 mt-1">Domingos deshabilitados. Elige una fecha disponible.</p>
+        <div id="calendarContainer" class="mt-4"></div>
+      </section>
+
+      <section class="glass-card rounded-2xl p-4 md:p-6">
+        <h2 class="text-xl font-black">Formulario de cita</h2>
+        <div id="reservaAlert" class="mt-3"></div>
+        <form id="reservaForm" class="space-y-4 mt-3">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Medico</label>
+            <select id="idMedico" class="w-full p-3 rounded-lg border border-slate-300"></select>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-1">Horarios del medico</p>
+            <ul id="horariosInfo" class="space-y-1"></ul>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold mb-2">Horas disponibles</p>
+            <div id="hoursContainer" class="flex flex-wrap gap-2">
+              <p class="text-sm text-slate-500">Selecciona una fecha para ver horas disponibles.</p>
+            </div>
+          </div>
+
+          <input id="fechaSeleccionada" type="hidden" />
+          <input id="horaSeleccionada" type="hidden" />
+
+          <div>
+            <label class="block text-sm font-semibold mb-1">Motivo de consulta</label>
+            <input id="motivoConsulta" type="text" class="w-full p-3 rounded-lg border border-slate-300" placeholder="Ejemplo: revision general" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1">Notas adicionales</label>
+            <textarea id="notas" rows="3" class="w-full p-3 rounded-lg border border-slate-300" placeholder="Comentarios opcionales"></textarea>
+          </div>
+
+          <button class="w-full p-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">Confirmar reservacion</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

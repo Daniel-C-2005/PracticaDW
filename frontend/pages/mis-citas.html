@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Citas | Clinica Citas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body data-page="mis-citas" class="text-slate-800">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto p-4 flex items-center justify-between">
+        <div>
+          <h1 class="brand-title text-2xl text-blue-700">Mis Citas</h1>
+          <p class="text-sm text-slate-500">Historial personal de reservaciones.</p>
+        </div>
+        <nav class="flex items-center gap-2">
+          <span class="text-sm text-slate-600">Hola, <strong id="userName"></strong></span>
+          <a href="./perfil.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Perfil</a>
+          <a href="./dashboard.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Dashboard</a>
+          <a href="./reservar-cita.html" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm">Nueva cita</a>
+          <button id="btnLogout" class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm">Salir</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-6">
+      <div id="misCitasAlert" class="mb-3"></div>
+      <section class="glass-card rounded-2xl p-4 overflow-auto">
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b text-left">
+              <th class="p-3">#</th>
+              <th class="p-3">Fecha</th>
+              <th class="p-3">Hora</th>
+              <th class="p-3">Medico</th>
+              <th class="p-3">Especialidad</th>
+              <th class="p-3">Estado</th>
+              <th class="p-3">Accion</th>
+            </tr>
+          </thead>
+          <tbody id="misCitasBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

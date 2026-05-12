@@ -1,0 +1,107 @@
+:root {
+  --med-blue: #0066cc;
+  --mint: #00aa88;
+  --danger: #ff3333;
+  --success: #22aa44;
+  --ink: #1f2937;
+  --paper: #f8fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(0, 102, 204, 0.12), transparent 30%),
+    radial-gradient(circle at 90% 20%, rgba(0, 170, 136, 0.12), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, var(--paper) 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.brand-title {
+  letter-spacing: 0.03em;
+  font-weight: 800;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 102, 204, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.fade-in {
+  animation: fadeInUp 0.45s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calendar-day {
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  min-height: 74px;
+  transition: all 0.15s ease;
+}
+
+.calendar-day.available {
+  background-color: #e8fff7;
+  cursor: pointer;
+}
+
+.calendar-day.available:hover {
+  border-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+.calendar-day.selected {
+  border-color: var(--med-blue);
+  background-color: #dbeafe;
+}
+
+.calendar-day.disabled {
+  opacity: 0.45;
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.time-chip {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.time-chip.active {
+  border-color: var(--med-blue);
+  background: #2563eb;
+  color: #fff;
+}
+
+.alert {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.alert.error {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.alert.success {
+  color: #166534;
+  background: #dcfce7;
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinica Citas | Acceso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body data-page="home" class="text-slate-800">
+    <main class="max-w-6xl mx-auto px-4 py-8 md:py-16">
+      <section class="mb-10 text-center fade-in">
+        <p class="uppercase tracking-[0.2em] text-xs text-cyan-700 font-bold">Sistema de Reservacion</p>
+        <h1 class="brand-title text-4xl md:text-5xl text-blue-700 mt-3">Clinica Citas Medicas</h1>
+        <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Gestiona tus citas de forma simple: inicia sesion, selecciona medico y reserva en segundos con calendario interactivo.</p>
+      </section>
+
+      <section class="grid md:grid-cols-2 gap-6">
+        <article class="glass-card rounded-2xl p-6 fade-in">
+          <h2 class="text-2xl font-black text-slate-800">Iniciar sesion</h2>
+          <p class="text-sm text-slate-500 mt-1">Solo pacientes registrados pueden reservar citas.</p>
+          <div id="loginAlert" class="mt-4"></div>
+          <form id="loginForm" class="mt-4 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Correo</label>
+              <input id="loginCorreo" type="email" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="paciente@mail.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Contrasena</label>
+              <input id="loginContrasena" type="password" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Minimo 8 caracteres" />
+            </div>
+            <button class="w-full p-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">Entrar</button>
+          </form>
+        </article>
+
+        <article class="glass-card rounded-2xl p-6 fade-in">
+          <h2 class="text-2xl font-black text-slate-800">Registro rapido</h2>
+          <p class="text-sm text-slate-500 mt-1">Crea una cuenta de paciente o medico.</p>
+          <div id="registerAlert" class="mt-4"></div>
+          <form id="registerForm" class="mt-4 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Tipo de cuenta</label>
+              <select id="regRol" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="paciente">Paciente</option>
+                <option value="medico">Medico</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Nombre completo</label>
+              <input id="regNombre" type="text" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Tu nombre" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Correo</label>
+              <input id="regCorreo" type="email" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="tu@mail.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Contrasena</label>
+              <input id="regContrasena" type="password" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Minimo 8 caracteres" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Telefono (opcional)</label>
+              <input id="regTelefono" type="text" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="5551234567" />
+            </div>
+            <div id="medicoExtraFields" class="space-y-4 hidden">
+              <div>
+                <label class="block text-sm font-semibold mb-1">Especialidad</label>
+                <input id="regEspecialidad" type="text" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Cardiologia, Dermatologia..." />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-1">Descripcion</label>
+                <textarea id="regDescripcion" rows="3" class="w-full p-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Perfil profesional del medico"></textarea>
+              </div>
+            </div>
+            <button class="w-full p-3 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Registrarme</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
